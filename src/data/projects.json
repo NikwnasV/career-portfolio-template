@@ -1,5 +1,27 @@
 [
   {
+    "title": "NV Telephony Console",
+    "description": "A modular web platform for PBX operations, call analytics, workforce scheduling and automated reporting, with configurable administration and an automated deployment lifecycle.",
+    "images": [],
+    "visualIcon": "mdi:phone-in-talk",
+    "visualLabel": "NV Telephony Console",
+    "visualSubtitle": "Modular VoIP management · Call analytics",
+    "tech": [
+      "Python",
+      "Flask",
+      "MariaDB",
+      "Asterisk",
+      "Linux"
+    ],
+    "platforms": [
+      "web",
+      "server"
+    ],
+    "link": "/projects/telephony-console/",
+    "category": "Telephony / Software Development",
+    "linkLabel": "Explore project"
+  },
+  {
     "title": "Event Media Cloud (Immich)",
     "description": "A private, self-hosted photo and video sharing platform provided to clients for weddings and events. Guests can seamlessly upload high-resolution media directly to the server via a custom QR code.",
     "images": [

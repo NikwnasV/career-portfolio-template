@@ -3,7 +3,7 @@ import projects from '../data/projects.json';
 import tech from '../data/tech.json';
 
 /** Canonical public pages, shared by robots and the build-time XML sitemap. */
-export const indexablePaths = ['/', '/demos/carevisit/'];
+export const indexablePaths = ['/', '/demos/carevisit/', '/projects/telephony-console/'];
 
 export function projectId(title: string) {
   return 'project-' + title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s-]/g, '').trim().replace(/[\s-]+/g, '-');

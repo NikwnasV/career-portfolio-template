@@ -1,0 +1,198 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Icon } from 'astro-icon/components';
+
+const description = 'A portfolio case study of a modular PBX management and call analytics platform, including workforce scheduling, reporting, administration and automated deployment.';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'NV Telephony Console — Modular VoIP platform',
+  description,
+  url: new URL('/projects/telephony-console/', Astro.site!).href,
+  inLanguage: 'en',
+  author: { '@type': 'Person', name: 'Nikonas Varsakis', url: Astro.site!.href },
+};
+const modules = [
+  {
+    id: 'analytics', title: 'Call Analytics Pro', icon: 'mdi:chart-box-outline',
+    description: 'Operational insight into incoming, outgoing and internal calls, built on call records and queue events.',
+    features: [
+      'Customizable KPI dashboard with call, answer, abandonment, SLA, wait and talk-time metrics',
+      'Inbound filters by time range, queue, extension, outcome, business hours and SLA',
+      'Outbound destination categories, connection-time thresholds and internal call reports',
+      'Call lookup, linked-call detail and queue-level drill-down',
+      'Heatmaps, time-series charts, comparisons and observed demand indicators',
+      'CSV, XLSX and PDF exports, plus scheduled email reports'
+    ],
+  },
+  {
+    id: 'shifts', title: 'Shifts', icon: 'mdi:calendar-clock',
+    description: 'Workforce coordination for contact centres and on-call teams, combining shift planning with agent operations.',
+    features: [
+      'Monthly schedules and Excel import workflows',
+      'Agent directory, extension mapping and preferences',
+      'Queue priorities and shift-based assignments',
+      'Shift confirmations, notifications and calendar subscriptions'
+    ],
+  },
+  {
+    id: 'reports', title: 'Reports', icon: 'mdi:file-chart-outline',
+    description: 'A separate reporting module within the general platform, with analytical and export workflows that complement Call Analytics.',
+    features: [
+      'Historical call activity and queue performance',
+      'Agent-level reporting and SLA analysis',
+      'Call journey analysis and structured report exports'
+    ],
+  },
+];
+const core = [
+  { icon: 'mdi:account-cog-outline', title: 'Access & administration', text: 'Role-based permissions, account management, user preferences and account recovery.' },
+  { icon: 'mdi:puzzle-outline', title: 'Module lifecycle', text: 'Separate module packages with install, enable, disable, plan selection and removal workflows.' },
+  { icon: 'mdi:palette-outline', title: 'Application identity', text: 'Configurable appearance, light and dark themes, localization and branding.' },
+  { icon: 'mdi:clipboard-text-clock-outline', title: 'Change tracking', text: 'Audit and change history for operational visibility and administrative accountability.' },
+  { icon: 'mdi:connection', title: 'AI integration', text: 'Model Context Protocol integration designed to expose supported operations and data to AI assistants.' },
+  { icon: 'mdi:database-outline', title: 'Telephony integration', text: 'Shared PBX directory, read-only reporting connections, queue event collection and scheduled background jobs.' },
+];
+const lifecycle = [
+  { title: 'Preflight', text: 'Validate the supported Linux/PBX environment and prerequisites before deployment.' },
+  { title: 'Configure & install', text: 'Use an installation workflow to configure application identity, local access and existing web-server integration.' },
+  { title: 'Choose modules', text: 'Install the Core and enable only the required modules; supported plans are configured separately.' },
+  { title: 'Verify', text: 'Run health checks for services, web access, database connectivity and application state.' },
+  { title: 'Maintain', text: 'Use application backup and supported module or application removal workflows, without treating PBX call records as disposable app data.' }
+];
+---
+<Layout title="NV Telephony Console | Nikonas Varsakis" description={description} structuredData={structuredData}>
+  <article class="section-container showcase mx-auto max-w-6xl">
+    <a class="back-link" href="/#projects">Back to projects</a>
+    <header class="showcase-hero">
+      <div>
+        <p class="eyebrow">Software engineering · VoIP systems</p>
+        <h1>NV Telephony Console</h1>
+        <p class="lead">A modular platform for managing telephony operations and understanding call-centre performance.</p>
+        <p class="muted">A portfolio case study covering the application Core, operational modules and the engineering work behind deployment, maintenance and integration. The platform is designed for self-hosted PBX environments.</p>
+        <div class="stack-list" aria-label="Technology stack">
+          {['Python', 'Flask', 'MariaDB', 'Asterisk', 'FreePBX', 'Debian', 'Apache'].map(tech => <span>{tech}</span>)}
+        </div>
+      </div>
+      <div class="hero-graphic" aria-label="Modular telephony console architecture">
+        <div class="graphic-core">
+          <Icon name="mdi:layers-triple-outline" class="graphic-icon" />
+          <div><strong>Core</strong><small>Shared application services</small></div>
+        </div>
+        <div class="graphic-trunk"></div>
+        <div class="graphic-modules">
+          <div><Icon name="mdi:chart-box-outline" /><strong>Analytics</strong></div>
+          <div><Icon name="mdi:calendar-clock" /><strong>Shifts</strong></div>
+          <div><Icon name="mdi:file-chart-outline" /><strong>Reports</strong></div>
+        </div>
+        <div class="graphic-trunk"></div>
+        <div class="graphic-source"><Icon name="mdi:database-outline" /><span>PBX data &amp; queue events</span></div>
+      </div>
+    </header>
+    <nav class="section-nav" aria-label="Project sections">
+      <a href="#core">Platform Core</a><a href="#modules">Modules</a><a href="#deployment">Installation</a><a href="#architecture">Architecture</a>
+    </nav>
+
+    <section id="core" class="content-section">
+      <h2>One platform. Shared services.</h2>
+      <p class="muted intro">Core provides common identity, access, configuration and module management so operational features can evolve independently.</p>
+      <div class="feature-grid">
+        {core.map(item => <article class="feature"><Icon name={item.icon} class="feature-icon" /><h3>{item.title}</h3><p>{item.text}</p></article>)}
+      </div>
+    </section>
+
+    <section id="modules" class="content-section">
+      <h2>Operational modules</h2>
+      <p class="muted intro">The general application includes three modules; the Call Analytics edition is also deployed as a focused configuration. Availability depends on installed packages, selected plan and user permissions.</p>
+      <div class="module-list">
+        {modules.map(mod => <article class="module" id={mod.id}>
+          <div class="module-heading"><Icon name={mod.icon} class="feature-icon" /><div><h3>{mod.title}</h3><p>{mod.description}</p></div></div>
+          <ul>{mod.features.map(feature => <li><Icon name="mdi:check-circle-outline" /><span>{feature}</span></li>)}</ul>
+        </article>)}
+      </div>
+    </section>
+
+    <section id="deployment" class="content-section">
+      <h2>From installation to operation</h2>
+      <p class="muted intro">The deployment workflow is designed to reduce manual integration work while preserving the existing PBX. A controlled lab installation has been used to validate web access, services, database connectivity and application-only backup and removal.</p>
+      <ol class="timeline">
+        {lifecycle.map((step, index) => <li><span class="step-number">{index + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}
+      </ol>
+      <div class="note"><Icon name="mdi:shield-check-outline" /><p>Deployment targets an existing supported PBX environment. A backup and preflight checks are recommended before installation; compatibility depends on the selected release and configuration.</p></div>
+    </section>
+
+    <section id="architecture" class="content-section">
+      <h2>Designed for self-hosted infrastructure</h2>
+      <p class="muted intro">The web application is separated from the telephony service and uses shared Core services, modular application code and background collection.</p>
+      <div class="architecture-flow">
+        <div class="architecture-node"><Icon name="mdi:web" /><strong>Browser</strong><small>HTTP / HTTPS interface</small></div>
+        <Icon name="mdi:chevron-right" class="flow-arrow" />
+        <div class="architecture-node"><Icon name="mdi:server" /><strong>Web server</strong><small>Reverse proxy &amp; application service</small></div>
+        <Icon name="mdi:chevron-right" class="flow-arrow" />
+        <div class="architecture-node"><Icon name="mdi:layers-outline" /><strong>Core + modules</strong><small>Permission-aware application logic</small></div>
+        <Icon name="mdi:chevron-right" class="flow-arrow" />
+        <div class="architecture-node"><Icon name="mdi:database-outline" /><strong>PBX &amp; app state</strong><small>CDR, queue events, separate settings</small></div>
+      </div>
+      <div class="architecture-details">
+        <article class="feature"><h3>Data-aware reporting</h3><p>Distinguishes logical calls from queue visits and individual attempts, preserves unknown timing values and applies role-based caller-ID visibility.</p></article>
+        <article class="feature"><h3>Operational isolation</h3><p>Reporting can use a dedicated read-only database connection; application state and configurations are managed independently of PBX call records.</p></article>
+        <article class="feature"><h3>Deployable design</h3><p>Application packages, health checks and explicit module lifecycle operations support controlled installation and maintenance.</p></article>
+      </div>
+    </section>
+    <footer class="showcase-footer"><a class="back-link" href="/#projects">Back to projects</a><span>Project case study · Nikonas Varsakis</span></footer>
+  </article>
+</Layout>
+<style>
+  .showcase { --panel: color-mix(in srgb, var(--color-background) 90%, var(--color-accent)); }
+  .back-link { color: var(--color-accent); text-decoration: underline; text-underline-offset: 4px; font-size: .9rem; }
+  .showcase-hero { display:grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem,6vw,5rem); align-items:center; padding: 3.5rem 0 2.5rem; }
+  .eyebrow { color:var(--color-accent); font-size:.8rem; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
+  h1,h2,h3 { font-family: var(--font-heading); font-weight:700; line-height:1.16; }
+  h1 { font-size: clamp(2.6rem,6vw,4.7rem); margin: .7rem 0 1.1rem; letter-spacing:-.04em; }
+  h2 { font-size:clamp(1.7rem,3vw,2.4rem); letter-spacing:-.025em; }
+  h3 { font-size:1.18rem; }
+  .lead { font-size:1.24rem; line-height:1.6; margin-bottom:1rem; }
+  .muted, .feature p, .module p, .timeline p { color:var(--color-subtext); line-height:1.7; font-size:1rem; }
+  .stack-list { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:1.5rem; }
+  .stack-list span { padding:.35rem .65rem; border:1px solid color-mix(in srgb,var(--color-accent) 24%,transparent); border-radius:.5rem; font-size:.8rem; color:var(--color-accent); }
+  .hero-graphic { background:var(--panel); border:1px solid color-mix(in srgb,var(--color-accent) 22%, transparent); border-radius:1.3rem; padding:clamp(1rem,3vw,2.25rem); }
+  .graphic-core, .graphic-source { display:flex; align-items:center; justify-content:center; gap:1rem; background:var(--color-background); border:1px solid color-mix(in srgb,var(--color-accent) 22%,transparent); border-radius:.8rem; padding:1.1rem; }
+  .graphic-icon { width:2.4rem;height:2.4rem;color:var(--color-accent); }
+  .graphic-core strong { display:block;font-family:var(--font-heading);font-size:1.5rem; }
+  .graphic-core small { display:block;font-size:.82rem;color:var(--color-subtext);margin-top:.25rem; }
+  .graphic-trunk { height:1.4rem;width:1px;background:var(--color-accent);margin:auto;opacity:.5; }
+  .graphic-modules { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem; }
+  .graphic-modules div { display:flex;flex-direction:column;align-items:center;text-align:center;gap:.45rem;padding:1rem .25rem;background:var(--color-background);border:1px solid color-mix(in srgb,var(--color-accent) 18%,transparent);border-radius:.7rem;font-size:.86rem; }
+  .graphic-modules svg,.graphic-source svg { width:1.55rem;height:1.55rem;color:var(--color-accent);flex-shrink:0; }
+  .graphic-source { color:var(--color-subtext);font-size:.9rem; }
+  .section-nav { display:flex; gap:.6rem; flex-wrap:wrap; border-block:1px solid color-mix(in srgb,var(--color-accent) 18%,transparent);padding:1rem 0; }
+  .section-nav a { color:var(--color-accent);padding:.5rem .85rem;border-radius:.5rem;font-size:.9rem; }
+  .section-nav a:hover { background:var(--panel); }
+  .content-section { padding-top:3.5rem; }
+  .intro { max-width:76ch; margin-top:.85rem; margin-bottom:1.4rem; }
+  .feature-grid,.architecture-details { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem; }
+  .feature,.module,.architecture-node { background:var(--panel); border:1px solid color-mix(in srgb,var(--color-accent) 15%,transparent);border-radius:1rem;padding:1.35rem; }
+  .feature-icon { display:block;width:2rem;height:2rem;color:var(--color-accent);margin-bottom:1rem; flex-shrink:0; }
+  .feature p,.module p { margin-top:.55rem; }
+  .module-list { display:grid;gap:1rem; }
+  .module { padding:clamp(1.2rem,3vw,1.8rem); }
+  .module-heading { display:flex;gap:1rem;align-items:flex-start; }
+  .module h3 { font-size:1.4rem; }
+  .module ul { margin-top:1.3rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 1.6rem;list-style:none;padding:0; }
+  .module li { display:flex;gap:.6rem;line-height:1.5;font-size:.95rem; }
+  .module li svg { color:var(--color-accent);width:1.1rem;height:1.1rem;flex-shrink:0;margin-top:.17rem; }
+  .timeline { list-style:none;padding:0;margin-top:1.5rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem; }
+  .timeline li { display:flex;flex-direction:column;gap:1rem;background:var(--panel);border-radius:.8rem;padding:1.2rem;border:1px solid color-mix(in srgb,var(--color-accent) 15%,transparent); }
+  .step-number { background:var(--color-accent); width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;color:var(--color-background);font-weight:700; }
+  .timeline p { margin-top:.55rem;font-size:.93rem; }
+  .note { display:flex;align-items:flex-start;gap:.7rem;color:var(--color-subtext);padding:1rem 0;font-size:.9rem;line-height:1.6; }
+  .note svg { color:var(--color-accent);width:1.5rem;height:1.5rem;flex-shrink:0; }
+  .architecture-flow { display:flex;align-items:stretch;gap:.35rem;margin:1.5rem 0; }
+  .architecture-node { flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.7rem; }
+  .architecture-node svg { color:var(--color-accent);width:1.8rem;height:1.8rem; }
+  .architecture-node small { color:var(--color-subtext);line-height:1.5;font-size:.85rem; }
+  .flow-arrow { width:1.25rem;height:1.25rem;align-self:center;flex-shrink:0;color:var(--color-accent); }
+  .showcase-footer { margin-top:3rem;padding-top:1.4rem;border-top:1px solid color-mix(in srgb,var(--color-accent) 20%,transparent);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:var(--color-subtext); }
+  @media(max-width:900px){.showcase-hero {grid-template-columns:1fr;}.feature-grid,.architecture-details {grid-template-columns:repeat(2,minmax(0,1fr));}.timeline {grid-template-columns:repeat(2,minmax(0,1fr));}.architecture-flow {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;}.flow-arrow {display:none;}}
+  @media(max-width:560px){.feature-grid,.architecture-details,.timeline,.module ul {grid-template-columns:1fr;}.timeline li {flex-direction:row;}.step-number {flex-shrink:0;}.showcase-hero{padding-top:2rem;}.content-section{padding-top:2.5rem;}.graphic-modules div{font-size:.75rem;}.architecture-node{padding:.9rem;}}
+</style>

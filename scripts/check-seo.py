@@ -32,7 +32,7 @@ class Page(HTMLParser):
 
 sitemap = ET.parse(root / 'sitemap.xml')
 urls = [element.text for element in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-assert len(urls) == len(set(urls)) == 2
+assert len(urls) == len(set(urls)) == 3
 assert all(url.startswith(origin + '/') and url.endswith('/') for url in urls)
 robots = (root / 'robots.txt').read_text()
 assert 'User-agent: *' in robots and 'Allow: /' in robots
@@ -54,7 +54,7 @@ for url in urls:
     assert page.meta.get('twitter:card') == 'summary_large_image'
     assert page.schemas and page.schemas[0].get('@context') == 'https://schema.org'
     pages[path] = page
-assert pages['/'].meta['description'] != pages['/demos/carevisit/'].meta['description']
+assert len({page.meta['description'] for page in pages.values()}) == len(pages)
 graph = pages['/'].schemas[0]['@graph']
 assert any(node['@type'] == 'Person' and node['name'] == 'Nikonas Varsakis' for node in graph)
 profile = next(node for node in graph if node['@type'] == 'ProfilePage')
