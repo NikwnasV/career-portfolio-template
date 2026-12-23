@@ -90,7 +90,7 @@ const lifecycle = [
       </div>
     </header>
     <nav class="section-nav" aria-label="Project sections">
-      <a href="#core">Platform Core</a><a href="#modules">Modules</a><a href="#deployment">Installation</a><a href="#architecture">Architecture</a>
+      <a href="#core">Platform Core</a><a href="#modules">Modules</a><a href="#interface">Screenshots</a><a href="#deployment">Installation</a><a href="#architecture">Architecture</a>
     </nav>
 
     <section id="core" class="content-section">
@@ -109,6 +109,21 @@ const lifecycle = [
           <div class="module-heading"><Icon name={mod.icon} class="feature-icon" /><div><h3>{mod.title}</h3><p>{mod.description}</p></div></div>
           <ul>{mod.features.map(feature => <li><Icon name="mdi:check-circle-outline" /><span>{feature}</span></li>)}</ul>
         </article>)}
+      </div>
+    </section>
+
+    <section id="interface" class="content-section">
+      <h2>Inside the application</h2>
+      <p class="muted intro">Actual interface captures from the lab, showing the Greek localization. These cropped views focus on navigation through report filters and export options, without customer identifiers or call records.</p>
+      <div class="capture-grid">
+        <figure>
+          <a href="/projects/telephony-console/dashboard-controls.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full-size dashboard controls"><img src="/projects/telephony-console/dashboard-controls.jpg" width="1040" height="345" alt="Call Analytics dashboard period, queue, extension and saved-view controls in Greek" loading="lazy" decoding="async" /></a>
+          <figcaption><strong>Dashboard customization</strong><span>Filter by period, queue and extension, refresh statistics, and configure the dashboard view.</span></figcaption>
+        </figure>
+        <figure>
+          <a href="/projects/telephony-console/inbound-controls.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full-size inbound reporting filters"><img src="/projects/telephony-console/inbound-controls.jpg" width="1040" height="421" alt="Inbound Call Analytics date, queue, DID, SLA, comparison and export filters in Greek" loading="lazy" decoding="async" /></a>
+          <figcaption><strong>Detailed inbound reports</strong><span>Combine multiple report dimensions and export filtered results to CSV, PDF or XLSX.</span></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -192,6 +207,14 @@ const lifecycle = [
   .architecture-node svg { color:var(--color-accent);width:1.8rem;height:1.8rem; }
   .architecture-node small { color:var(--color-subtext);line-height:1.5;font-size:.85rem; }
   .flow-arrow { width:1.25rem;height:1.25rem;align-self:center;flex-shrink:0;color:var(--color-accent); }
+  .capture-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+  .capture-grid figure {margin:0;overflow:hidden;border:1px solid color-mix(in srgb,var(--color-accent) 20%,transparent);border-radius:1rem;background:var(--panel);}
+  .capture-grid a {display:block;background:#f4f4f6;padding:.65rem;}
+  .capture-grid img {display:block;width:100%;height:auto;}
+  .capture-grid figcaption {display:flex;flex-direction:column;gap:.45rem;padding:1.2rem;line-height:1.6;}
+  .capture-grid figcaption strong {font-family:var(--font-heading);font-size:1.1rem;}
+  .capture-grid figcaption span {font-size:.92rem;color:var(--color-subtext);}
+  @media(max-width:720px){.capture-grid {grid-template-columns:1fr;}}
   .showcase-footer { margin-top:3rem;padding-top:1.4rem;border-top:1px solid color-mix(in srgb,var(--color-accent) 20%,transparent);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:var(--color-subtext); }
   @media(max-width:900px){.showcase-hero {grid-template-columns:1fr;}.feature-grid,.architecture-details {grid-template-columns:repeat(2,minmax(0,1fr));}.timeline {grid-template-columns:repeat(2,minmax(0,1fr));}.architecture-flow {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;}.flow-arrow {display:none;}}
   @media(max-width:560px){.feature-grid,.architecture-details,.timeline,.module ul {grid-template-columns:1fr;}.timeline li {flex-direction:row;}.step-number {flex-shrink:0;}.showcase-hero{padding-top:2rem;}.content-section{padding-top:2.5rem;}.graphic-modules div{font-size:.75rem;}.architecture-node{padding:.9rem;}}
